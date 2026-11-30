@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Utlaan.Core;
 using Utlaan.Web.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,12 +17,21 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddUserManager<AppUserManager>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
+// Lending services
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddScoped<ILoanRepository, EfLoanRepository>();
+builder.Services.AddScoped<LoanService>();
+
 // Only users in the Admin role can open pages in /Admin
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("AdminOnly", policy => policy.RequireRole(Roles.Admin));
 
 builder.Services.AddRazorPages(options =>
-    options.Conventions.AuthorizeFolder("/Admin", "AdminOnly"));
+{
+    options.Conventions.AuthorizeFolder("/Admin", "AdminOnly");
+    options.Conventions.AuthorizeFolder("/Items");
+    options.Conventions.AuthorizeFolder("/Loans");
+});
 
 var app = builder.Build();
 

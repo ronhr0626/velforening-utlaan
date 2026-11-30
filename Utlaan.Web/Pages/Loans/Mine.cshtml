@@ -1,0 +1,45 @@
+@page
+@model Utlaan.Web.Pages.Loans.MineModel
+@{
+    ViewData["Title"] = "Mine lån";
+}
+
+<h1>Mine lån</h1>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+@if (Model.Loans.Count == 0)
+{
+    <p>Du har ingen aktive lån. <a asp-page="/Items/Index">Se gjenstander</a></p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Gjenstand</th>
+                <th>Lånt</th>
+                <th>Frist</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model.Loans)
+            {
+                <tr>
+                    <td>@loan.Item?.Name</td>
+                    <td>@loan.LoanDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                    <td>@loan.DueDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                    <td>
+                        <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.Id">
+                            <button type="submit" class="btn btn-outline-secondary btn-sm">Lever</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

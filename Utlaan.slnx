@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Utlaan.Core/Utlaan.Core.csproj" />
+  <Project Path="Utlaan.Tests/Utlaan.Tests.csproj" />
+  <Project Path="Utlaan.Web/Utlaan.Web.csproj" />
+</Solution>

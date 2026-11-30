@@ -1,0 +1,36 @@
+@page
+@model Utlaan.Web.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "Brukere";
+}
+
+<h1>Brukere</h1>
+<p><a asp-page="/Admin/Index">← Tilbake til admin</a></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>E-post</th>
+            <th>Bekreftet</th>
+            <th>Rolle</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>@(user.EmailConfirmed ? "Ja" : "Nei")</td>
+                <td>@user.Role</td>
+                <td>
+                    @* Only a SuperAdmin can edit a SuperAdmin account *@
+                    @if (user.Role != "SuperAdmin" || User.IsInRole("SuperAdmin"))
+                    {
+                        <a class="btn btn-outline-primary btn-sm" asp-page="/Admin/EditUser" asp-route-id="@user.Id">Endre</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

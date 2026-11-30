@@ -1,0 +1,57 @@
+@page
+@model Utlaan.Web.Pages.Admin.ItemsModel
+@{
+    ViewData["Title"] = "Admin – gjenstander";
+}
+
+<h1>Gjenstander</h1>
+<p><a asp-page="/Admin/Index">← Tilbake til admin</a></p>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-success">@Model.Message</div>
+}
+
+<h4>Legg til ny gjenstand</h4>
+<form method="post" class="mb-4" style="max-width: 400px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Name" class="form-label"></label>
+        <input asp-for="Input.Name" class="form-control" />
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Description" class="form-label"></label>
+        <textarea asp-for="Input.Description" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Input.Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Legg til</button>
+</form>
+
+<h4>Alle gjenstander</h4>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Navn</th>
+            <th>Beskrivelse</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Id</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

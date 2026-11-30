@@ -1,0 +1,45 @@
+@page
+@model Utlaan.Web.Pages.Admin.EditUserModel
+@{
+    ViewData["Title"] = "Endre bruker";
+}
+
+<h1>Endre bruker</h1>
+<p><a asp-page="/Admin/Users">← Tilbake til brukere</a></p>
+
+<form method="post" style="max-width: 400px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Input.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Input.Email" class="form-label"></label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-2">
+        <input asp-for="Input.EmailConfirmed" class="form-check-input" />
+        <label asp-for="Input.EmailConfirmed" class="form-check-label"></label>
+    </div>
+
+    @if (Model.CanChangeAdmin)
+    {
+        <div class="form-check mb-3">
+            <input asp-for="Input.IsAdmin" class="form-check-input" />
+            <label asp-for="Input.IsAdmin" class="form-check-label"></label>
+        </div>
+    }
+    else
+    {
+        <p class="text-muted mb-3">
+            Rolle: @(Model.Input.IsAdmin ? "Admin" : "Bruker")<br />
+            <small>Bare SuperAdmin kan endre admin-rollen.</small>
+        </p>
+    }
+
+    <button type="submit" class="btn btn-primary">Lagre</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

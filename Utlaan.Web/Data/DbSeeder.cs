@@ -3,7 +3,7 @@ using Utlaan.Core.Models;
 
 namespace Utlaan.Web.Data;
 
-// Inserts starting data once: items, roles and the admin account
+// Inserts starting data once: items, roles and the super admin account
 public static class DbSeeder
 {
     public static void SeedItems(ApplicationDbContext db)
@@ -27,13 +27,13 @@ public static class DbSeeder
         var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
 
         // Create roles if missing
-        foreach (var role in new[] { Roles.User, Roles.Admin })
+        foreach (var role in new[] { Roles.User, Roles.Admin, Roles.SuperAdmin })
         {
             if (!await roleManager.RoleExistsAsync(role))
                 await roleManager.CreateAsync(new IdentityRole(role));
         }
 
-        // Admin credentials come from appsettings.Development.json
+        // Super admin credentials come from appsettings.Development.json
         var email = config["SeedAdmin:Email"];
         var password = config["SeedAdmin:Password"];
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return;
@@ -47,7 +47,11 @@ public static class DbSeeder
                 throw new InvalidOperationException(string.Join(", ", result.Errors.Select(e => e.Description)));
         }
 
-        if (!await userManager.IsInRoleAsync(admin, Roles.Admin))
-            await userManager.AddToRoleAsync(admin, Roles.Admin);
+        // The seeded account is both Admin and SuperAdmin
+        foreach (var role in new[] { Roles.Admin, Roles.SuperAdmin })
+        {
+            if (!await userManager.IsInRoleAsync(admin, role))
+                await userManager.AddToRoleAsync(admin, role);
+        }
     }
 }

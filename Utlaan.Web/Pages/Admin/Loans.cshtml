@@ -1,0 +1,60 @@
+@page
+@model Utlaan.Web.Pages.Admin.LoansModel
+@{
+    ViewData["Title"] = "Admin – alle lån";
+    var now = DateTime.UtcNow;
+}
+
+<h1>Alle lån</h1>
+<p><a asp-page="/Admin/Index">← Tilbake til admin</a></p>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Gjenstand</th>
+            <th>Låner</th>
+            <th>Lånt</th>
+            <th>Frist</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var loan in Model.Loans)
+        {
+            <tr>
+                <td>@loan.Item?.Name</td>
+                <td>@loan.BorrowerName</td>
+                <td>@loan.LoanDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                <td>@loan.DueDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                <td>
+                    @if (loan.ReturnedAt is not null)
+                    {
+                        <span class="badge bg-secondary">Levert @loan.ReturnedAt.Value.ToLocalTime().ToString("dd.MM.yyyy")</span>
+                    }
+                    else if (loan.DueDate < now)
+                    {
+                        <span class="badge bg-danger">For sent</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Utlånt</span>
+                    }
+                </td>
+                <td>
+                    @if (loan.ReturnedAt is null)
+                    {
+                        <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.Id">
+                            <button type="submit" class="btn btn-outline-success btn-sm">Merk som levert</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -5,4 +5,9 @@
 }
 
 <h1>Adminside</h1>
-<p>Bare administratorer kan se denne siden.</p>
+
+<div class="list-group" style="max-width: 400px">
+    <a class="list-group-item list-group-item-action" asp-page="/Admin/Users">Brukere</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Admin/Items">Gjenstander (legg til ny)</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Admin/Loans">Alle lån</a>
+</div>

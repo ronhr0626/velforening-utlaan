@@ -12,17 +12,26 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddRoles<IdentityRole>()
+    .AddUserManager<AppUserManager>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
-builder.Services.AddRazorPages();
+
+// Only users in the Admin role can open pages in /Admin
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("AdminOnly", policy => policy.RequireRole(Roles.Admin));
+
+builder.Services.AddRazorPages(options =>
+    options.Conventions.AuthorizeFolder("/Admin", "AdminOnly"));
 
 var app = builder.Build();
 
-// Apply migrations and seed items on startup
+// Apply migrations and seed data on startup
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
     db.Database.Migrate();
     DbSeeder.SeedItems(db);
+    await DbSeeder.SeedRolesAndAdminAsync(scope.ServiceProvider, app.Configuration);
 }
 
 if (app.Environment.IsDevelopment())

@@ -7,7 +7,7 @@ using Utlaan.Web.Data;
 
 namespace Utlaan.Web.Pages.Admin;
 
-// Admin: change email and confirmation. SuperAdmin: also give/remove the Admin role.
+// Admin: change name, email and confirmation. SuperAdmin: also give/remove the Admin role.
 public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
 {
     [BindProperty]
@@ -20,6 +20,11 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
     {
         [Required]
         public string Id { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "Navn må fylles ut.")]
+        [StringLength(100, MinimumLength = 2, ErrorMessage = "Navn må være 2–100 tegn.")]
+        [Display(Name = "Fullt navn")]
+        public string FullName { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "E-post må fylles ut.")]
         [EmailAddress(ErrorMessage = "Ugyldig e-postadresse.")]
@@ -43,9 +48,12 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
         if (await userManager.IsInRoleAsync(user, Roles.SuperAdmin) && !CanChangeAdmin)
             return Forbid();
 
+        var claims = await userManager.GetClaimsAsync(user);
+
         Input = new InputModel
         {
             Id = user.Id,
+            FullName = claims.FirstOrDefault(c => c.Type == UserClaims.FullName)?.Value ?? "",
             Email = user.Email ?? "",
             EmailConfirmed = user.EmailConfirmed,
             IsAdmin = await userManager.IsInRoleAsync(user, Roles.Admin)
@@ -95,6 +103,16 @@ public class EditUserModel(UserManager<IdentityUser> userManager) : PageModel
                 ModelState.AddModelError(string.Empty, error.Description);
             return Page();
         }
+
+        // Add or replace the full name claim
+        var newName = Input.FullName.Trim();
+        var claims = await userManager.GetClaimsAsync(user);
+        var nameClaim = claims.FirstOrDefault(c => c.Type == UserClaims.FullName);
+
+        if (nameClaim is null)
+            await userManager.AddClaimAsync(user, new Claim(UserClaims.FullName, newName));
+        else if (nameClaim.Value != newName)
+            await userManager.ReplaceClaimAsync(user, nameClaim, new Claim(UserClaims.FullName, newName));
 
         if (CanChangeAdmin)
         {

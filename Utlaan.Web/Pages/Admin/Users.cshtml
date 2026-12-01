@@ -10,6 +10,7 @@
 <table class="table">
     <thead>
         <tr>
+            <th>Navn</th>
             <th>E-post</th>
             <th>Bekreftet</th>
             <th>Rolle</th>
@@ -20,6 +21,16 @@
         @foreach (var user in Model.Users)
         {
             <tr>
+                <td>
+                    @if (string.IsNullOrWhiteSpace(user.FullName))
+                    {
+                        <span class="text-muted fst-italic">Mangler navn</span>
+                    }
+                    else
+                    {
+                        @user.FullName
+                    }
+                </td>
                 <td>@user.Email</td>
                 <td>@(user.EmailConfirmed ? "Ja" : "Nei")</td>
                 <td>@user.Role</td>

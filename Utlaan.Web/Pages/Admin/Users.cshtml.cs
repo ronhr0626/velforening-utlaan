@@ -5,10 +5,10 @@ using Utlaan.Web.Data;
 
 namespace Utlaan.Web.Pages.Admin;
 
-// Lists all users with confirmation status and highest role
+// Lists all users with name, confirmation status and highest role
 public class UsersModel(UserManager<IdentityUser> userManager) : PageModel
 {
-    public record UserRow(string Id, string Email, bool EmailConfirmed, string Role);
+    public record UserRow(string Id, string FullName, string Email, bool EmailConfirmed, string Role);
 
     public List<UserRow> Users { get; private set; } = [];
 
@@ -18,11 +18,14 @@ public class UsersModel(UserManager<IdentityUser> userManager) : PageModel
 
         foreach (var user in users)
         {
+            var claims = await userManager.GetClaimsAsync(user);
+            var fullName = claims.FirstOrDefault(c => c.Type == UserClaims.FullName)?.Value ?? "";
+
             var role = await userManager.IsInRoleAsync(user, Roles.SuperAdmin) ? "SuperAdmin"
                      : await userManager.IsInRoleAsync(user, Roles.Admin) ? "Admin"
                      : "Bruker";
 
-            Users.Add(new UserRow(user.Id, user.Email ?? "", user.EmailConfirmed, role));
+            Users.Add(new UserRow(user.Id, fullName, user.Email ?? "", user.EmailConfirmed, role));
         }
     }
 }

@@ -35,11 +35,14 @@ public class IndexModel(ApplicationDbContext db, LoanService loanService) : Page
     public async Task<IActionResult> OnPostBorrowAsync(int itemId)
     {
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
-        var userName = User.Identity!.Name!;
+
+        // Show the full name to other residents; fall back to email for older accounts
+        var fullName = User.FindFirstValue(UserClaims.FullName);
+        var borrowerName = string.IsNullOrWhiteSpace(fullName) ? User.Identity!.Name! : fullName;
 
         try
         {
-            var loan = await loanService.BorrowAsync(itemId, userId, userName);
+            var loan = await loanService.BorrowAsync(itemId, userId, borrowerName);
             Message = $"Lånt! Lever innen {loan.DueDate.ToLocalTime():dd.MM.yyyy}.";
         }
         catch (LoanException ex)

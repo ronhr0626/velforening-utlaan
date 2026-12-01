@@ -28,6 +28,11 @@ public class ItemsModel(ApplicationDbContext db) : PageModel
         [StringLength(500, ErrorMessage = "Beskrivelse kan være maks 500 tegn.")]
         [Display(Name = "Beskrivelse")]
         public string? Description { get; set; }
+
+        // Empty means no due date
+        [Range(1, 365, ErrorMessage = "Låneperiode må være mellom 1 og 365 dager.")]
+        [Display(Name = "Låneperiode (dager, tom = ingen frist)")]
+        public int? LoanPeriodDays { get; set; }
     }
 
     public async Task OnGetAsync()
@@ -46,7 +51,8 @@ public class ItemsModel(ApplicationDbContext db) : PageModel
         db.Items.Add(new Item
         {
             Name = Input.Name.Trim(),
-            Description = Input.Description?.Trim() ?? string.Empty
+            Description = Input.Description?.Trim() ?? string.Empty,
+            LoanPeriodDays = Input.LoanPeriodDays
         });
         await db.SaveChangesAsync();
 

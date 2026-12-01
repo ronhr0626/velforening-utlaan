@@ -11,21 +11,31 @@ public class LoanServiceTests
 
     public LoanServiceTests()
     {
-        _repo.Items.Add(new Item { Id = 1, Name = "Lawn mower" });
+        // Item 1 has a loan period, item 2 has none
+        _repo.Items.Add(new Item { Id = 1, Name = "Lawn mower", LoanPeriodDays = 2 });
         _repo.Items.Add(new Item { Id = 2, Name = "Kayak" });
         _service = new LoanService(_repo, new FixedTimeProvider(Now));
     }
 
     [Fact]
-    public async Task Borrow_AvailableItem_CreatesLoanWithDates()
+    public async Task Borrow_ItemWithLoanPeriod_SetsDueDate()
     {
         var loan = await _service.BorrowAsync(1, "user-a", "Anna");
 
         Assert.Equal(1, loan.ItemId);
         Assert.Equal("Anna", loan.BorrowerName);
         Assert.Equal(Now.UtcDateTime, loan.LoanDate);
-        Assert.Equal(Now.UtcDateTime.AddDays(LoanService.LoanPeriodDays), loan.DueDate);
+        Assert.Equal(Now.UtcDateTime.AddDays(2), loan.DueDate);
         Assert.True(loan.IsActive);
+    }
+
+    [Fact]
+    public async Task Borrow_ItemWithoutLoanPeriod_HasNoDueDate()
+    {
+        var loan = await _service.BorrowAsync(2, "user-a", "Anna");
+
+        Assert.Equal(Now.UtcDateTime, loan.LoanDate);
+        Assert.Null(loan.DueDate);
     }
 
     [Fact]

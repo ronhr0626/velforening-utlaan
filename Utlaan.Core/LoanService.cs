@@ -8,16 +8,14 @@ public class LoanException(string message) : Exception(message);
 // All lending rules live here
 public class LoanService(ILoanRepository repo, TimeProvider clock)
 {
-    public const int LoanPeriodDays = 14;
-
     public async Task<Loan> BorrowAsync(int itemId, string userId, string borrowerName)
     {
         var item = await repo.GetItemAsync(itemId)
-            ?? throw new LoanException("Item not found.");
+            ?? throw new LoanException("Gjenstanden finnes ikke.");
 
         // An item cannot be borrowed by two users at the same time
         if (await repo.GetActiveLoanForItemAsync(itemId) is not null)
-            throw new LoanException($"{item.Name} is already on loan.");
+            throw new LoanException($"{item.Name} er allerede utlånt.");
 
         var now = clock.GetUtcNow().UtcDateTime;
         var loan = new Loan
@@ -26,7 +24,8 @@ public class LoanService(ILoanRepository repo, TimeProvider clock)
             UserId = userId,
             BorrowerName = borrowerName,
             LoanDate = now,
-            DueDate = now.AddDays(LoanPeriodDays)
+            // Due date only when the admin has set a loan period for the item
+            DueDate = item.LoanPeriodDays is int days ? now.AddDays(days) : null
         };
 
         await repo.AddLoanAsync(loan);
@@ -36,14 +35,14 @@ public class LoanService(ILoanRepository repo, TimeProvider clock)
     public async Task ReturnAsync(int loanId, string userId, bool isAdmin = false)
     {
         var loan = await repo.GetLoanAsync(loanId)
-            ?? throw new LoanException("Loan not found.");
+            ?? throw new LoanException("Lånet finnes ikke.");
 
         if (!loan.IsActive)
-            throw new LoanException("Loan is already returned.");
+            throw new LoanException("Lånet er allerede levert.");
 
         // Users can only return their own loans; admin can return any
         if (!isAdmin && loan.UserId != userId)
-            throw new LoanException("You can only return your own loans.");
+            throw new LoanException("Du kan bare levere dine egne lån.");
 
         loan.ReturnedAt = clock.GetUtcNow().UtcDateTime;
         await repo.UpdateLoanAsync(loan);

@@ -30,14 +30,14 @@
             <tr>
                 <td>@loan.Item?.Name</td>
                 <td>@loan.BorrowerName</td>
-                <td>@loan.LoanDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
-                <td>@loan.DueDate.ToLocalTime().ToString("dd.MM.yyyy")</td>
+                <td>@loan.LoanDate.ToOslo().ToString("dd.MM.yyyy")</td>
+                <td>@(loan.DueDate is DateTime due ? $"{due.ToOslo():dd.MM.yyyy} ({(due - loan.LoanDate).Days} dager)" : "Ingen frist")</td>
                 <td>
-                    @if (loan.ReturnedAt is not null)
+                    @if (loan.ReturnedAt is DateTime returned)
                     {
-                        <span class="badge bg-secondary">Levert @loan.ReturnedAt.Value.ToLocalTime().ToString("dd.MM.yyyy")</span>
+                        <span class="badge bg-secondary">Levert @returned.ToOslo().ToString("dd.MM.yyyy")</span>
                     }
-                    else if (loan.DueDate < now)
+                    else if (loan.DueDate is DateTime d && d < now)
                     {
                         <span class="badge bg-danger">For sent</span>
                     }

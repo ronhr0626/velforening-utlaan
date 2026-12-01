@@ -16,6 +16,7 @@
         <tr>
             <th>Gjenstand</th>
             <th>Beskrivelse</th>
+            <th>Låneperiode</th>
             <th>Status</th>
             <th></th>
         </tr>
@@ -26,6 +27,7 @@
             <tr>
                 <td>@item.Name</td>
                 <td>@item.Description</td>
+                <td>@(item.LoanPeriodDays is int days ? $"{days} dager" : "Ingen frist")</td>
                 <td>
                     @if (item.BorrowerName is null)
                     {
@@ -34,7 +36,14 @@
                     else
                     {
                         <span class="badge bg-danger">Utlånt</span>
-                        <small>til @item.BorrowerName, frist @item.DueDate?.ToLocalTime().ToString("dd.MM.yyyy")</small>
+                        <small>
+                            til @item.BorrowerName
+                            · lånt @item.LoanDate?.ToOslo().ToString("dd.MM.yyyy")
+                            @if (item.DueDate is DateTime due)
+                            {
+                                <text>· frist @due.ToOslo().ToString("dd.MM.yyyy")</text>
+                            }
+                        </small>
                     }
                 </td>
                 <td>

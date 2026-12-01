@@ -4,13 +4,21 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using Utlaan.Core;
 using Utlaan.Web.Data;
+using Utlaan.Web.Helpers;
 
 namespace Utlaan.Web.Pages.Items;
 
 // Lists all items with status, and lets the user borrow available ones
 public class IndexModel(ApplicationDbContext db, LoanService loanService) : PageModel
 {
-    public record ItemRow(int Id, string Name, string Description, string? BorrowerName, DateTime? DueDate);
+    public record ItemRow(
+        int Id,
+        string Name,
+        string Description,
+        int? LoanPeriodDays,
+        string? BorrowerName,
+        DateTime? LoanDate,
+        DateTime? DueDate);
 
     public List<ItemRow> Items { get; private set; } = [];
 
@@ -25,10 +33,13 @@ public class IndexModel(ApplicationDbContext db, LoanService loanService) : Page
                 i.Id,
                 i.Name,
                 i.Description,
+                i.LoanPeriodDays,
                 db.Loans.Where(l => l.ItemId == i.Id && l.ReturnedAt == null)
                     .Select(l => l.BorrowerName).FirstOrDefault(),
                 db.Loans.Where(l => l.ItemId == i.Id && l.ReturnedAt == null)
-                    .Select(l => (DateTime?)l.DueDate).FirstOrDefault()))
+                    .Select(l => (DateTime?)l.LoanDate).FirstOrDefault(),
+                db.Loans.Where(l => l.ItemId == i.Id && l.ReturnedAt == null)
+                    .Select(l => l.DueDate).FirstOrDefault()))
             .ToListAsync();
     }
 
@@ -43,7 +54,9 @@ public class IndexModel(ApplicationDbContext db, LoanService loanService) : Page
         try
         {
             var loan = await loanService.BorrowAsync(itemId, userId, borrowerName);
-            Message = $"Lånt! Lever innen {loan.DueDate.ToLocalTime():dd.MM.yyyy}.";
+            Message = loan.DueDate is DateTime due
+                ? $"Lånt! Lever innen {due.ToOslo():dd.MM.yyyy}."
+                : "Lånt!";
         }
         catch (LoanException ex)
         {

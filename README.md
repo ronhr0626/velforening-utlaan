@@ -40,7 +40,19 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker.
 Utlaan.Core    Modeller (Item, Loan), ILoanRepository, LoanService (utlånsreglene)
 Utlaan.Tests   Enhetstester av LoanService med FakeLoanRepository
 Utlaan.Web     Razor Pages, Identity, EF Core (EfLoanRepository), adminside
+docs           Excalidraw-diagrammer (.excalidraw + .png)
 ```
+
+## Arkitektur
+
+![Arkitektur](docs/arkitektur.png)
+
+## Flyt ved utlån
+
+![Flyt ved utlån](docs/flyt-laan.png)
+
+Dobbeltlån stoppes to steder: `LoanService` sjekker om gjenstanden er ledig (sjekk 1),
+og en unik indeks i databasen stopper to lån som kommer i samme øyeblikk (sjekk 2).
 
 ## Kom i gang
 

@@ -1,5 +1,7 @@
 # Utlånsprogram for velforeningen
 
+![CI](https://github.com/ronhr0626/velforening-utlaan/actions/workflows/ci.yml/badge.svg)
+
 Webapp der beboere kan låne utstyr fra velforeningen (gressklipper, kajakk, biljardbord m.m.).
 Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker.
 
@@ -33,6 +35,7 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker.
 | Innlogging | ASP.NET Identity (cookie) |
 | Database | PostgreSQL 17 i Docker, EF Core + Npgsql |
 | Tester | xUnit |
+| CI | GitHub Actions |
 
 ## Prosjektstruktur
 
@@ -40,7 +43,8 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker.
 Utlaan.Core    Modeller (Item, Loan), ILoanRepository, LoanService (utlånsreglene)
 Utlaan.Tests   Enhetstester av LoanService med FakeLoanRepository
 Utlaan.Web     Razor Pages, Identity, EF Core (EfLoanRepository), adminside
-docs           Excalidraw-diagrammer (.excalidraw + .png)
+docs           Excalidraw-diagrammer (.excalidraw + .png) og sikkerhetsdokument
+.github        GitHub Actions (CI: bygg og test ved hver push)
 ```
 
 ## Arkitektur
@@ -84,6 +88,17 @@ dotnet test
 
 8 enhetstester for utlånsreglene: låne, dobbeltlån avvises, ukjent gjenstand, levere, levere andres lån, admin leverer, allerede levert, egne aktive lån.
 
+## Kontinuerlig integrasjon (CI)
+
+Ved hver `git push` og pull request kjører GitHub Actions automatisk (`.github/workflows/ci.yml`):
+
+1. Installerer .NET 10 (versjon fra `global.json`)
+2. `dotnet build` – sjekker at alle prosjektene kompilerer
+3. `dotnet test` – kjører de 8 enhetstestene
+
+Status vises som merket øverst i README og under fanen **Actions** på GitHub.
+CI tester utlånsreglene og at koden bygger – ikke nettsidene eller databasen, som er testet manuelt.
+
 ## Før produksjon
 
 Dette oppsettet er for lokal utvikling. I produksjon må man i tillegg ha:
@@ -91,3 +106,5 @@ Dette oppsettet er for lokal utvikling. I produksjon må man i tillegg ha:
 - Ekte e-posttjeneste i stedet for simulert bekreftelse
 - Passord og connection string i miljøvariabler, ikke i `appsettings`
 - Sterkt passord på SuperAdmin
+
+Se [docs/SIKKERHET.md](docs/SIKKERHET.md) for full gjennomgang av sikkerheten.

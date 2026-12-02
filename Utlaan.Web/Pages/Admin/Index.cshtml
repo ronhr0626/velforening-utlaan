@@ -6,8 +6,17 @@
 
 <h1>Adminside</h1>
 
+@if (Model.DueCount > 0 && !Model.AutoAnonymize)
+{
+    <div class="alert alert-warning" style="max-width: 600px">
+        ⚠ <strong>@Model.DueCount leverte lån</strong> er eldre enn lagringsperioden og bør anonymiseres.
+        <a asp-page="/Admin/Retention">Gå til Datalagring</a>
+    </div>
+}
+
 <div class="list-group" style="max-width: 400px">
     <a class="list-group-item list-group-item-action" asp-page="/Admin/Users">Brukere</a>
     <a class="list-group-item list-group-item-action" asp-page="/Admin/Items">Gjenstander</a>
     <a class="list-group-item list-group-item-action" asp-page="/Admin/Loans">Alle lån</a>
+    <a class="list-group-item list-group-item-action" asp-page="/Admin/Retention">Datalagring</a>
 </div>

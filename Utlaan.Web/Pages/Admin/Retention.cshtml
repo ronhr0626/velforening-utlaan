@@ -1,0 +1,95 @@
+@page
+@model Utlaan.Web.Pages.Admin.RetentionModel
+@{
+    ViewData["Title"] = "Datalagring";
+}
+
+<h1>Datalagring</h1>
+<p><a asp-page="/Admin/Index">← Tilbake til admin</a></p>
+
+@if (Model.Message is not null)
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+<p style="max-width: 600px">
+    Leverte lån beholdes med låners navn i en periode, slik at styret kan følge opp skader eller mangler.
+    Deretter fjernes navnet, og lånet blir stående som anonym statistikk.
+    Perioden vises automatisk i personvernerklæringen.
+</p>
+
+<h4 class="mt-4">Innstillinger</h4>
+<form method="post" asp-page-handler="Save" class="mb-4" style="max-width: 400px">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.RetentionMonths" class="form-label"></label>
+        <input asp-for="Input.RetentionMonths" class="form-control" min="1" max="120" />
+        <span asp-validation-for="Input.RetentionMonths" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Input.AutoAnonymize" class="form-check-input" />
+        <label asp-for="Input.AutoAnonymize" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lagre</button>
+</form>
+
+<h4>Status</h4>
+<div class="card mb-4" style="max-width: 400px">
+    <div class="card-body">
+        <p class="mb-2">
+            @if (Model.DueCount == 0)
+            {
+                <span class="badge bg-success">Ingen lån venter</span>
+            }
+            else
+            {
+                <span class="badge bg-warning text-dark">@Model.DueCount lån er klare for anonymisering</span>
+            }
+        </p>
+        <p class="mb-1 text-muted">Allerede anonymisert: @Model.AnonymizedCount lån</p>
+        <p class="mb-3 text-muted">
+            Sist kjørt:
+            @(Model.LastRunAt is DateTime last ? $"{last.ToOslo():dd.MM.yyyy HH:mm} ({Model.LastRunCount} lån)" : "aldri")
+        </p>
+        <form method="post" asp-page-handler="RunNow">
+            <button type="submit" class="btn btn-outline-danger" @(Model.DueCount == 0 ? "disabled" : "")>Anonymiser nå</button>
+        </form>
+    </div>
+</div>
+
+<h4>Lån som blir anonymisert</h4>
+@if (Model.DueLoans.Count == 0)
+{
+    <p class="text-muted">Ingen leverte lån er eldre enn @Model.Input.RetentionMonths måneder.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Gjenstand</th>
+                <th>Låner</th>
+                <th>Lånt</th>
+                <th>Levert</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loan in Model.DueLoans)
+            {
+                <tr>
+                    <td>@loan.Item?.Name</td>
+                    <td>@loan.BorrowerName</td>
+                    <td>@loan.LoanDate.ToOslo().ToString("dd.MM.yyyy")</td>
+                    <td>@loan.ReturnedAt?.ToOslo().ToString("dd.MM.yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

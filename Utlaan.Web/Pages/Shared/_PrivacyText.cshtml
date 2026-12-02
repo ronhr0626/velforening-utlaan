@@ -1,3 +1,9 @@
+@inject Utlaan.Web.Data.RetentionService Retention
+@{
+    // The retention period comes from the admin settings, so the text always matches the app
+    var retentionMonths = (await Retention.GetSettingsAsync()).RetentionMonths;
+}
+
 <p class="text-muted">Sist oppdatert: 01.12.2026</p>
 
 <h5 class="mt-4">Hvem er ansvarlig?</h5>
@@ -36,8 +42,8 @@
 
 <h5 class="mt-4">Hvor lenge lagrer vi opplysningene?</h5>
 <ul>
-    <li><strong>Brukerkontoen</strong> din lagres så lenge du er aktiv bruker. Når du slutter eller ber om det, blir kontoen slettet.</li>
-    <li><strong>Leverte lån</strong> blir anonymisert etter <strong>12 måneder</strong>. Navnet ditt fjernes, mens selve lånet blir stående som statistikk.</li>
+    <li><strong>Brukerkontoen</strong> din lagres så lenge du er medlem. Når du melder deg ut eller ber om det, blir kontoen slettet og navnet ditt fjernet fra tidligere lån.</li>
+    <li><strong>Leverte lån</strong> blir anonymisert etter <strong>@retentionMonths måneder</strong>. Navnet ditt fjernes, mens selve lånet blir stående som statistikk.</li>
 </ul>
 
 <h5 class="mt-4">Informasjonskapsler (cookies)</h5>

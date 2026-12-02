@@ -40,7 +40,18 @@ og hva som må endres før appen kan kjøres sikkert i en bedrift.
 | Kan bare levere egne lån | `Utlaan.Core/LoanService.cs` → `ReturnAsync` | Sjekker at `loan.UserId` er innlogget bruker (admin kan levere alle). |
 | Ingen dobbeltlån | `LoanService.cs` + `Data/ApplicationDbContext.cs` | Sjekk i koden **og** unik indeks på `Loans.ItemId` der `ReturnedAt IS NULL`. |
 | E-post vises ikke til andre beboere | `Pages/Items/Index.cshtml` | Andre ser bare låners navn (dataminimering). |
-| Regler er testet | `Utlaan.Tests/LoanServiceTests.cs` | 9 enhetstester, kjøres automatisk av GitHub Actions. |
+| Regler er testet | `Utlaan.Tests/` | 14 enhetstester (utlån + datalagring), kjøres automatisk av GitHub Actions. |
+
+### Datalagring (personvern)
+
+| Tiltak | Hvor | Hvordan |
+|---|---|---|
+| Regelen for anonymisering | `Utlaan.Core/LoanRetention.cs` | Leverte lån eldre enn valgt periode får navnet byttet ut og koblingen til brukeren fjernet. Aktive lån røres aldri. |
+| Innstillinger styrt av admin | `Data/RetentionSettings.cs` + `Pages/Admin/Retention` | Antall måneder (1–120) og automatisk av/på lagres i databasen – ingen kodeendring trengs. |
+| Automatisk jobb | `Data/RetentionBackgroundService.cs` | Kjører ved oppstart og hver 24. time når automatikk er slått på. |
+| Manuell kjøring og varsel | `Pages/Admin/Retention`, `Pages/Admin/Index` | Liste over lån som står for tur, knappen «Anonymiser nå», og varsel på adminsiden når automatikk er av. |
+| Sletting av medlem | `Pages/Admin/Users.cshtml.cs` → `OnPostDeleteAsync` | Kun deaktiverte brukere uten aktive lån. Navnet byttes til «Tidligere medlem» på alle lån, deretter slettes kontoen. |
+| Erklæringen stemmer med appen | `Pages/Shared/_PrivacyText.cshtml` | Lagringsperioden hentes fra innstillingene. |
 
 ### Beskyttelse mot vanlige angrep
 
@@ -150,7 +161,8 @@ POSTGRES_PASSWORD=...
 | Informasjon til brukeren | ✅ Personvernerklæring som må godtas før registrering |
 | Dataminimering | ✅ Kun navn, e-post, passord-hash og lån. Andre beboere ser bare navn. |
 | Dokumentasjon | ✅ Tidspunkt for godkjent erklæring og admin-godkjenning lagres |
-| Lagringsbegrensning | ⚠️ Erklæringen lover anonymisering av leverte lån etter 12 måneder og sletting av konto – ikke laget ennå |
+| Lagringsbegrensning | ✅ Leverte lån anonymiseres etter perioden admin velger (automatisk eller manuelt) |
+| Rett til sletting | ✅ Admin kan slette medlemmer som melder seg ut; navnet fjernes fra lånene |
 
 ---
 
@@ -165,7 +177,7 @@ POSTGRES_PASSWORD=...
 - [ ] Backup av database satt opp og testet
 - [ ] Låsing ved mange feil passord, vurder 2FA for admin
 - [ ] Sterkt passord på SuperAdmin
-- [ ] Anonymisering av gamle lån og sletting av konto (som lovet i personvernerklæringen)
+- [ ] Automatisk anonymisering slått på under **Admin → Datalagring** (eller fast rutine for manuell kjøring)
 - [ ] `ASPNETCORE_ENVIRONMENT=Production`
 - [ ] Logging av admin-handlinger og innlogginger
 - [ ] Pakker og images oppdatert

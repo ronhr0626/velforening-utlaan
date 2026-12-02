@@ -27,6 +27,10 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddScoped<ILoanRepository, EfLoanRepository>();
 builder.Services.AddScoped<LoanService>();
 
+// Data retention (GDPR): settings, manual run and nightly job
+builder.Services.AddScoped<RetentionService>();
+builder.Services.AddHostedService<RetentionBackgroundService>();
+
 // Only users in the Admin role can open pages in /Admin
 builder.Services.AddAuthorizationBuilder()
     .AddPolicy("AdminOnly", policy => policy.RequireRole(Roles.Admin));

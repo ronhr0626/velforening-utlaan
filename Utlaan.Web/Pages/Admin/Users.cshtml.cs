@@ -7,8 +7,8 @@ using Utlaan.Web.Data;
 
 namespace Utlaan.Web.Pages.Admin;
 
-// Lists all users with status and role, and lets admins approve, deactivate and activate them
-public class UsersModel(UserManager<IdentityUser> userManager) : PageModel
+// Lists all users with status and role, and lets admins approve, deactivate, activate and delete them
+public class UsersModel(UserManager<IdentityUser> userManager, RetentionService retention) : PageModel
 {
     public record UserRow(string Id, string FullName, string Email, string Status, string Role);
 
@@ -92,6 +92,37 @@ public class UsersModel(UserManager<IdentityUser> userManager) : PageModel
 
         await userManager.SetLockoutEndDateAsync(user, null);
         Message = $"{user.Email} er aktivert igjen.";
+        return RedirectToPage();
+    }
+
+    // Deletes a member who has left: their name is removed from all loans, then the account is deleted
+    public async Task<IActionResult> OnPostDeleteAsync(string id)
+    {
+        var user = await userManager.FindByIdAsync(id);
+        if (user is null) return NotFound();
+
+        if (user.Id == User.FindFirstValue(ClaimTypes.NameIdentifier))
+        {
+            Message = "Du kan ikke slette deg selv.";
+            return RedirectToPage();
+        }
+
+        // Only a SuperAdmin can delete a SuperAdmin
+        if (await userManager.IsInRoleAsync(user, Roles.SuperAdmin) && !User.IsInRole(Roles.SuperAdmin))
+            return Forbid();
+
+        if (await retention.HasActiveLoansAsync(user.Id))
+        {
+            Message = $"{user.Email} har lån som ikke er levert. Merk dem som levert under Alle lån først.";
+            return RedirectToPage();
+        }
+
+        var anonymized = await retention.AnonymizeUserLoansAsync(user.Id);
+        var result = await userManager.DeleteAsync(user);
+
+        Message = result.Succeeded
+            ? $"{user.Email} er slettet. Navnet er fjernet fra {anonymized} lån."
+            : "Kunne ikke slette brukeren.";
         return RedirectToPage();
     }
 }

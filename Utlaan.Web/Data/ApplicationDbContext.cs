@@ -9,6 +9,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 {
     public DbSet<Item> Items => Set<Item>();
     public DbSet<Loan> Loans => Set<Loan>();
+    public DbSet<RetentionSettings> RetentionSettings => Set<RetentionSettings>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

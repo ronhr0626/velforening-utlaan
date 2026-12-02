@@ -28,7 +28,14 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker. Hele brukerg
 - **Brukere:** godkjenne nye, deaktivere og aktivere, endre navn og e-post
 - **Gjenstander:** legge til nye og endre navn, beskrivelse og låneperiode
 - **Alle lån:** se alle lån (med status *Utlånt*, *For sent* eller *Levert*) og merke som levert
+- **Datalagring:** velge hvor mange måneder leverte lån beholdes med navn, slå automatisk anonymisering av/på, se hvilke lån som står for tur og anonymisere manuelt
+- **Slette medlemmer** som har meldt seg ut – navnet fjernes fra alle lånene deres
 - Bare **SuperAdmin** kan gi eller fjerne admin-rollen
+
+**Personvern og datalagring**
+- Leverte lån anonymiseres etter en periode admin bestemmer (standard 12 måneder) – navnet fjernes, lånet blir stående som statistikk
+- Automatisk jobb én gang i døgnet når admin har slått det på, ellers varsel på adminsiden
+- Personvernerklæringen viser alltid den perioden som faktisk er valgt
 
 ## Brukerstatus
 
@@ -37,6 +44,8 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker. Hele brukerg
 | **Venter** | Har registrert seg, ikke godkjent ennå | Nei |
 | **Aktiv** | Godkjent av admin | Ja |
 | **Deaktivert** | Stengt ute av admin (lånehistorikk beholdes) | Nei |
+
+Medlemmer som melder seg ut: **Deaktiver** først, deretter **Slett**. Kontoen slettes og navnet byttes til *«Tidligere medlem»* på lånene.
 
 ## Teknologi
 
@@ -51,9 +60,11 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker. Hele brukerg
 ## Prosjektstruktur
 
 ```
-Utlaan.Core    Modeller (Item, Loan), ILoanRepository, LoanService (utlånsreglene)
-Utlaan.Tests   Enhetstester av LoanService med FakeLoanRepository
-Utlaan.Web     Razor Pages, Identity (egne Register/Login-sider), EF Core, adminside
+Utlaan.Core    Modeller (Item, Loan), ILoanRepository, LoanService (utlånsreglene),
+               LoanRetention (reglene for anonymisering)
+Utlaan.Tests   Enhetstester av LoanService og LoanRetention
+Utlaan.Web     Razor Pages, Identity (egne Register/Login-sider), EF Core, adminside,
+               RetentionService + RetentionBackgroundService (datalagring)
 docs           Excalidraw-diagrammer (.excalidraw + .png) og sikkerhetsdokument
 .github        GitHub Actions (CI: bygg og test ved hver push)
 ```
@@ -69,6 +80,12 @@ docs           Excalidraw-diagrammer (.excalidraw + .png) og sikkerhetsdokument
 Dobbeltlån stoppes to steder: `LoanService` sjekker om gjenstanden er ledig (sjekk 1),
 og en unik indeks i databasen stopper to lån som kommer i samme øyeblikk (sjekk 2).
 
+## Flyt ved registrering
+
+![Flyt ved registrering](docs/flyt-registrering.png)
+
+Nye brukere opprettes låst og får tilgang først når en administrator godkjenner dem.
+
 ## Kom i gang
 
 Krav: .NET 10 SDK og Docker Desktop.
@@ -79,7 +96,7 @@ docker compose up -d
 dotnet run --project Utlaan.Web --launch-profile https
 ```
 
-Åpne https://localhost:7196. Tabeller, roller, SuperAdmin-kontoen og de 6 gjenstandene opprettes automatisk ved oppstart.
+Åpne https://localhost:7196. Tabeller, roller, SuperAdmin-kontoen, datalagringsinnstillingene og de 6 gjenstandene opprettes automatisk ved oppstart.
 
 pgAdmin: http://localhost:5050 (admin@example.com / admin)
 
@@ -97,8 +114,9 @@ Nye brukere registreres via **Registrer**. De må godkjennes under **Admin → B
 dotnet test
 ```
 
-9 enhetstester for utlånsreglene: låne med og uten frist, dobbeltlån avvises, ukjent gjenstand,
-levere, levere andres lån, admin leverer, allerede levert, egne aktive lån.
+14 enhetstester:
+- **Utlån (9):** låne med og uten frist, dobbeltlån avvises, ukjent gjenstand, levere, levere andres lån, admin leverer, allerede levert, egne aktive lån
+- **Datalagring (5):** gammelt lån anonymiseres, nytt lån ikke, aktive lån aldri, allerede anonymiserte hoppes over, navn og bruker fjernes
 
 ## Kontinuerlig integrasjon (CI)
 

@@ -40,8 +40,7 @@ og hva som må endres før appen kan kjøres sikkert i en bedrift.
 | Kan bare levere egne lån | `Utlaan.Core/LoanService.cs` → `ReturnAsync` | Sjekker at `loan.UserId` er innlogget bruker (admin kan levere alle). |
 | Ingen dobbeltlån | `LoanService.cs` + `Data/ApplicationDbContext.cs` | Sjekk i koden **og** unik indeks på `Loans.ItemId` der `ReturnedAt IS NULL`. |
 | E-post vises ikke til andre beboere | `Pages/Items/Index.cshtml` | Andre ser bare låners navn (dataminimering). |
-| Regler er testet | `Utlaan.Tests/` | 14 enhetstester (utlån + datalagring), kjøres automatisk av GitHub Actions. |
-
+| Regler er testet | `Utlaan.Tests/` | 15 enhetstester (utlån + datalagring), kjøres automatisk av GitHub Actions. |
 ### Datalagring (personvern)
 
 | Tiltak | Hvor | Hvordan |

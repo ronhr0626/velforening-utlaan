@@ -1,15 +1,15 @@
 {
   "type": "excalidraw",
   "version": 2,
-  "source": "https://excalidraw.com",
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
   "elements": [
     {
       "id": "rectangle-828128871",
       "type": "rectangle",
-      "x": 350.0,
-      "y": 28.0,
+      "x": 350,
+      "y": 28,
       "width": 251.99999999999997,
-      "height": 70.0,
+      "height": 70,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#e9ecef",
@@ -24,19 +24,20 @@
         "type": 3
       },
       "seed": 940772267,
-      "version": 1,
-      "versionNonce": 739916625,
+      "version": 2,
+      "versionNonce": 1065193397,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a0"
     },
     {
       "id": "text-522581918",
       "type": "text",
       "x": 429.02,
-      "y": 38.0,
+      "y": 38,
       "width": 93.96,
       "height": 22.5,
       "angle": 0,
@@ -51,11 +52,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 484976120,
-      "version": 1,
-      "versionNonce": 524613837,
+      "version": 2,
+      "versionNonce": 749482523,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Nettleser",
@@ -66,7 +67,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a1"
     },
     {
       "id": "text-291140609",
@@ -87,11 +89,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 453538448,
-      "version": 1,
-      "versionNonce": 449196852,
+      "version": 2,
+      "versionNonce": 1761333525,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "HTTPS :7196",
@@ -102,14 +104,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a2"
     },
     {
       "id": "arrow-26626728",
       "type": "arrow",
       "x": 475.99999999999994,
-      "y": 98.0,
-      "width": 0.0,
+      "y": 98,
+      "width": 0,
       "height": 30.799999999999983,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -125,20 +128,20 @@
         "type": 2
       },
       "seed": 489234958,
-      "version": 1,
-      "versionNonce": 536862777,
+      "version": 2,
+      "versionNonce": 305477307,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "points": [
         [
-          0.0,
-          0.0
+          0,
+          0
         ],
         [
-          0.0,
+          0,
           30.799999999999983
         ]
       ],
@@ -146,15 +149,16 @@
       "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "lastCommittedPoint": null
+      "lastCommittedPoint": null,
+      "index": "a3"
     },
     {
       "id": "rectangle-207789773",
       "type": "rectangle",
-      "x": 28.0,
+      "x": 28,
       "y": 131.6,
-      "width": 896.0,
-      "height": 350.0,
+      "width": 896,
+      "height": 350,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#c3fae8",
@@ -169,21 +173,22 @@
         "type": 3
       },
       "seed": 109197854,
-      "version": 1,
-      "versionNonce": 451424165,
+      "version": 2,
+      "versionNonce": 1072359029,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a4"
     },
     {
       "id": "text-513459378",
       "type": "text",
       "x": 50.4,
-      "y": 140.0,
+      "y": 140,
       "width": 359.59999999999997,
-      "height": 25.0,
+      "height": 25,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -196,11 +201,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 894154644,
-      "version": 1,
-      "versionNonce": 504524321,
+      "version": 2,
+      "versionNonce": 896837467,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Utlaan.Web (Razor Pages, norsk)",
@@ -211,14 +216,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a5"
     },
     {
       "id": "rectangle-412403396",
       "type": "rectangle",
       "x": 50.4,
       "y": 184.79999999999998,
-      "width": 196.0,
+      "width": 196,
       "height": 274.4,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -234,13 +240,14 @@
         "type": 3
       },
       "seed": 495109104,
-      "version": 1,
-      "versionNonce": 841807251,
+      "version": 2,
+      "versionNonce": 118509525,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a6"
     },
     {
       "id": "text-651058917",
@@ -248,7 +255,7 @@
       "x": 125.2,
       "y": 194.79999999999998,
       "width": 46.4,
-      "height": 20.0,
+      "height": 20,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -261,11 +268,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 682717737,
-      "version": 1,
-      "versionNonce": 892957824,
+      "version": 2,
+      "versionNonce": 1824326651,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Pages",
@@ -276,7 +283,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a7"
     },
     {
       "id": "text-499852836",
@@ -297,11 +305,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 687711509,
-      "version": 1,
-      "versionNonce": 371469969,
+      "version": 2,
+      "versionNonce": 209816885,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Items/Index\nLoans/Mine\nAdmin/Users\nAdmin/EditUser\nAdmin/Items\nAdmin/EditItem\nAdmin/Loans\nPrivacy\nRegisterPending",
@@ -312,14 +320,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "a8"
     },
     {
       "id": "rectangle-338275517",
       "type": "rectangle",
       "x": 270.2,
       "y": 184.79999999999998,
-      "width": 196.0,
+      "width": 196,
       "height": 274.4,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -335,13 +344,14 @@
         "type": 3
       },
       "seed": 748528162,
-      "version": 1,
-      "versionNonce": 211402445,
+      "version": 2,
+      "versionNonce": 537971867,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a9"
     },
     {
       "id": "text-102125639",
@@ -349,7 +359,7 @@
       "x": 303.24,
       "y": 194.79999999999998,
       "width": 129.92,
-      "height": 20.0,
+      "height": 20,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -362,11 +372,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 438831890,
-      "version": 1,
-      "versionNonce": 904879872,
+      "version": 2,
+      "versionNonce": 1067720341,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Areas/Identity",
@@ -377,7 +387,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aA"
     },
     {
       "id": "text-207323248",
@@ -398,11 +409,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 177041698,
-      "version": 1,
-      "versionNonce": 4728408,
+      "version": 2,
+      "versionNonce": 321028411,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Register\n(navn + personvern)\nLogin (norsk)\nLockout\n(venter/deaktivert)\nPassord-hash\nCookie-auth",
@@ -413,14 +424,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aB"
     },
     {
       "id": "rectangle-881129191",
       "type": "rectangle",
       "x": 489.99999999999994,
       "y": 184.79999999999998,
-      "width": 196.0,
+      "width": 196,
       "height": 274.4,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -436,13 +448,14 @@
         "type": 3
       },
       "seed": 708722199,
-      "version": 1,
-      "versionNonce": 384355287,
+      "version": 2,
+      "versionNonce": 120423413,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aC"
     },
     {
       "id": "text-940464373",
@@ -450,7 +463,7 @@
       "x": 569.44,
       "y": 194.79999999999998,
       "width": 37.12,
-      "height": 20.0,
+      "height": 20,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -463,11 +476,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 120449884,
-      "version": 1,
-      "versionNonce": 210181584,
+      "version": 2,
+      "versionNonce": 1867817435,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Data",
@@ -478,7 +491,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aD"
     },
     {
       "id": "text-381145207",
@@ -499,11 +513,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 208239836,
-      "version": 1,
-      "versionNonce": 147725783,
+      "version": 2,
+      "versionNonce": 1461927253,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "DbContext\nEfLoanRepository\nAppUserManager\nDbSeeder\nRoles\nUserClaims\nMigrations",
@@ -514,14 +528,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aE"
     },
     {
       "id": "rectangle-797742759",
       "type": "rectangle",
       "x": 709.8,
       "y": 184.79999999999998,
-      "width": 196.0,
+      "width": 196,
       "height": 274.4,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -537,13 +552,14 @@
         "type": 3
       },
       "seed": 729749107,
-      "version": 1,
-      "versionNonce": 3411745,
+      "version": 2,
+      "versionNonce": 230272635,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aF"
     },
     {
       "id": "text-691015706",
@@ -551,7 +567,7 @@
       "x": 761.4,
       "y": 194.79999999999998,
       "width": 92.8,
-      "height": 40.0,
+      "height": 40,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -564,11 +580,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 226209673,
-      "version": 1,
-      "versionNonce": 273803758,
+      "version": 2,
+      "versionNonce": 115002037,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Program.cs\n+ Helpers",
@@ -579,13 +595,14 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aG"
     },
     {
       "id": "text-873655934",
       "type": "text",
-      "x": 742.8399999999999,
-      "y": 222.79999999999998,
+      "x": 745.5066259765624,
+      "y": 245.8000813802083,
       "width": 129.92,
       "height": 122.5,
       "angle": 0,
@@ -600,11 +617,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 26417922,
-      "version": 1,
-      "versionNonce": 369245211,
+      "version": 18,
+      "versionNonce": 1019767541,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205940597,
       "link": null,
       "locked": false,
       "text": "DI-registrering\nUseNpgsql\nAdminOnly-policy\nKrev innlogging\nHTTPS-redirect\nMigrate + seed\nOsloTime",
@@ -615,14 +632,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aH"
     },
     {
       "id": "arrow-334411779",
       "type": "arrow",
       "x": 237.99999999999997,
       "y": 481.59999999999997,
-      "width": 0.0,
+      "width": 0,
       "height": 53.19999999999999,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -638,20 +656,20 @@
         "type": 2
       },
       "seed": 801292761,
-      "version": 1,
-      "versionNonce": 490868222,
+      "version": 2,
+      "versionNonce": 1727638549,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "points": [
         [
-          0.0,
-          0.0
+          0,
+          0
         ],
         [
-          0.0,
+          0,
           53.19999999999999
         ]
       ],
@@ -659,14 +677,15 @@
       "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "lastCommittedPoint": null
+      "lastCommittedPoint": null,
+      "index": "aI"
     },
     {
       "id": "rectangle-518611317",
       "type": "rectangle",
-      "x": 28.0,
+      "x": 28,
       "y": 537.5999999999999,
-      "width": 420.0,
+      "width": 420,
       "height": 134.39999999999998,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -682,13 +701,14 @@
         "type": 3
       },
       "seed": 137276537,
-      "version": 1,
-      "versionNonce": 48052378,
+      "version": 2,
+      "versionNonce": 1607895995,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aJ"
     },
     {
       "id": "text-285953067",
@@ -709,11 +729,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 39005774,
-      "version": 1,
-      "versionNonce": 523372402,
+      "version": 2,
+      "versionNonce": 393568629,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Utlaan.Core",
@@ -724,7 +744,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aK"
     },
     {
       "id": "text-217502318",
@@ -745,11 +766,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 553891957,
-      "version": 1,
-      "versionNonce": 516036466,
+      "version": 2,
+      "versionNonce": 1310940251,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Models: Item (låneperiode), Loan\nILoanRepository (interface)\nLoanService + LoanException",
@@ -760,14 +781,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aL"
     },
     {
       "id": "rectangle-581773482",
       "type": "rectangle",
-      "x": 28.0,
+      "x": 28,
       "y": 711.1999999999999,
-      "width": 420.0,
+      "width": 420,
       "height": 134.39999999999998,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -783,13 +805,14 @@
         "type": 3
       },
       "seed": 954472773,
-      "version": 1,
-      "versionNonce": 652091276,
+      "version": 2,
+      "versionNonce": 496200405,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aM"
     },
     {
       "id": "text-119226796",
@@ -810,11 +833,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 140484270,
-      "version": 1,
-      "versionNonce": 307589898,
+      "version": 2,
+      "versionNonce": 1204623611,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Utlaan.Tests (xUnit)",
@@ -825,7 +848,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aN"
     },
     {
       "id": "text-964836647",
@@ -846,11 +870,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 440228181,
-      "version": 1,
-      "versionNonce": 946222099,
+      "version": 2,
+      "versionNonce": 971589685,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "FakeLoanRepository\nFixedTimeProvider\nLoanServiceTests (9 tester)",
@@ -861,14 +885,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aO"
     },
     {
       "id": "arrow-781402039",
       "type": "arrow",
       "x": 237.99999999999997,
       "y": 711.1999999999999,
-      "width": 0.0,
+      "width": 0,
       "height": 36.39999999999998,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -884,20 +909,20 @@
         "type": 2
       },
       "seed": 702517074,
-      "version": 1,
-      "versionNonce": 482607040,
+      "version": 2,
+      "versionNonce": 710295963,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "points": [
         [
-          0.0,
-          0.0
+          0,
+          0
         ],
         [
-          0.0,
+          0,
           -36.39999999999998
         ]
       ],
@@ -905,14 +930,15 @@
       "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "lastCommittedPoint": null
+      "lastCommittedPoint": null,
+      "index": "aP"
     },
     {
       "id": "rectangle-517633050",
       "type": "rectangle",
       "x": 503.99999999999994,
       "y": 537.5999999999999,
-      "width": 420.0,
+      "width": 420,
       "height": 319.2,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -928,19 +954,20 @@
         "type": 3
       },
       "seed": 930659793,
-      "version": 1,
-      "versionNonce": 534708388,
+      "version": 2,
+      "versionNonce": 2119989653,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aQ"
     },
     {
       "id": "text-655442768",
       "type": "text",
       "x": 526.4,
-      "y": 546.0,
+      "y": 546,
       "width": 62.63999999999999,
       "height": 22.5,
       "angle": 0,
@@ -955,11 +982,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 374413511,
-      "version": 1,
-      "versionNonce": 217827917,
+      "version": 2,
+      "versionNonce": 2129745467,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910421,
       "link": null,
       "locked": false,
       "text": "Docker",
@@ -970,14 +997,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aR"
     },
     {
       "id": "arrow-977030142",
       "type": "arrow",
-      "x": 588.0,
+      "x": 588,
       "y": 481.59999999999997,
-      "width": 0.0,
+      "width": 0,
       "height": 100.80000000000001,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -993,20 +1021,20 @@
         "type": 2
       },
       "seed": 972889884,
-      "version": 1,
-      "versionNonce": 944082452,
+      "version": 2,
+      "versionNonce": 606240501,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
       "locked": false,
       "points": [
         [
-          0.0,
-          0.0
+          0,
+          0
         ],
         [
-          0.0,
+          0,
           100.80000000000001
         ]
       ],
@@ -1014,7 +1042,8 @@
       "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "lastCommittedPoint": null
+      "lastCommittedPoint": null,
+      "index": "aS"
     },
     {
       "id": "rectangle-899991142",
@@ -1037,20 +1066,21 @@
         "type": 3
       },
       "seed": 617955245,
-      "version": 1,
-      "versionNonce": 113630011,
+      "version": 2,
+      "versionNonce": 75552475,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aT"
     },
     {
       "id": "text-178346970",
       "type": "text",
       "x": 583.5,
       "y": 595.1999999999999,
-      "width": 261.0,
+      "width": 261,
       "height": 22.5,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1064,11 +1094,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 172759600,
-      "version": 1,
-      "versionNonce": 864947741,
+      "version": 2,
+      "versionNonce": 566286421,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
       "locked": false,
       "text": "PostgreSQL 17 (utlaan-db)",
@@ -1079,7 +1109,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aU"
     },
     {
       "id": "text-371886166",
@@ -1100,11 +1131,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 507265634,
-      "version": 1,
-      "versionNonce": 221049395,
+      "version": 2,
+      "versionNonce": 2039956347,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
       "locked": false,
       "text": "AspNetUsers (+ lockout)\nAspNetUserClaims (navn, godkjent)\nItems, Loans (unik indeks)",
@@ -1115,7 +1146,8 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aV"
     },
     {
       "id": "rectangle-503139555",
@@ -1123,7 +1155,7 @@
       "x": 526.4,
       "y": 778.4,
       "width": 375.2,
-      "height": 56.0,
+      "height": 56,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "#e9ecef",
@@ -1138,13 +1170,14 @@
         "type": 3
       },
       "seed": 730384411,
-      "version": 1,
-      "versionNonce": 710144877,
+      "version": 2,
+      "versionNonce": 17630645,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aW"
     },
     {
       "id": "text-611662651",
@@ -1165,11 +1198,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 540478706,
-      "version": 1,
-      "versionNonce": 195333017,
+      "version": 2,
+      "versionNonce": 645340187,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
       "locked": false,
       "text": "pgAdmin :5050",
@@ -1180,14 +1213,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aX"
     },
     {
       "id": "arrow-804429940",
       "type": "arrow",
-      "x": 714.0,
+      "x": 714,
       "y": 778.4,
-      "width": 0.0,
+      "width": 0,
       "height": 22.399999999999977,
       "angle": 0,
       "strokeColor": "#1e1e1e",
@@ -1203,20 +1237,20 @@
         "type": 2
       },
       "seed": 918361442,
-      "version": 1,
-      "versionNonce": 241051959,
+      "version": 2,
+      "versionNonce": 1965852437,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
       "locked": false,
       "points": [
         [
-          0.0,
-          0.0
+          0,
+          0
         ],
         [
-          0.0,
+          0,
           -22.399999999999977
         ]
       ],
@@ -1224,15 +1258,16 @@
       "endBinding": null,
       "startArrowhead": null,
       "endArrowhead": "arrow",
-      "lastCommittedPoint": null
+      "lastCommittedPoint": null,
+      "index": "aY"
     },
     {
       "id": "rectangle-634674266",
       "type": "rectangle",
-      "x": 28.0,
+      "x": 28,
       "y": 884.8,
-      "width": 896.0,
-      "height": 56.0,
+      "width": 896,
+      "height": 56,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1247,19 +1282,20 @@
         "type": 3
       },
       "seed": 177916720,
-      "version": 1,
-      "versionNonce": 217198888,
+      "version": 2,
+      "versionNonce": 655548603,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aZ"
     },
     {
       "id": "text-28661610",
       "type": "text",
       "x": 228.33999999999995,
-      "y": 896.0,
+      "y": 896,
       "width": 495.32,
       "height": 17.5,
       "angle": 0,
@@ -1274,11 +1310,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 274944502,
-      "version": 1,
-      "versionNonce": 557658992,
+      "version": 2,
+      "versionNonce": 815062133,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1764666000000,
+      "updated": 1796205910422,
       "link": null,
       "locked": false,
       "text": "GitHub Actions (CI): dotnet build + dotnet test ved hver push",
@@ -1289,12 +1325,15 @@
       "verticalAlign": "top",
       "containerId": null,
       "lineHeight": 1.25,
-      "autoResize": true
+      "autoResize": true,
+      "index": "aa"
     }
   ],
   "appState": {
-    "viewBackgroundColor": "#ffffff",
-    "gridSize": null
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
   },
   "files": {}
 }

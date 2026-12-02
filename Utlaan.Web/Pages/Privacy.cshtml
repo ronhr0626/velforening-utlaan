@@ -1,8 +1,38 @@
-﻿@page
+@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Personvernerklæring";
+    // Buttons are only shown when the page is opened from the register form
+    var fromRegister = Request.Query["fromRegister"] == "1";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div style="max-width: 760px">
+    <h1>Personvernerklæring – Utlånsordningen</h1>
+    <partial name="_PrivacyText" />
+
+    @if (fromRegister)
+    {
+        <div class="border-top pt-3 mt-4 mb-4">
+            <p><strong>Har du lest og forstått personvernerklæringen?</strong></p>
+            <button type="button" class="btn btn-primary" onclick="answer(true)">Jeg har lest og godtar</button>
+            <button type="button" class="btn btn-outline-danger ms-2" onclick="answer(false)">Godtar ikke</button>
+            <p id="closeHint" class="text-muted mt-2 d-none">Du kan nå lukke denne fanen og gå tilbake til registreringen.</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Send the answer back to the register page, then close this tab
+        function answer(accepted) {
+            if (window.opener && typeof window.opener.setPrivacyAccepted === 'function') {
+                window.opener.setPrivacyAccepted(accepted);
+                window.opener.focus();
+            }
+            window.close();
+
+            // Shown only if the browser refuses to close the tab
+            document.getElementById('closeHint').classList.remove('d-none');
+        }
+    </script>
+}

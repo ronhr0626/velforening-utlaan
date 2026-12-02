@@ -33,7 +33,7 @@ public static class DbSeeder
                 await roleManager.CreateAsync(new IdentityRole(role));
         }
 
-        // Super admin credentials come from appsettings.Development.json
+        // Super admin credentials come from configuration (appsettings.Development.json locally)
         var email = config["SeedAdmin:Email"];
         var password = config["SeedAdmin:Password"];
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password)) return;

@@ -2,7 +2,7 @@ using Utlaan.Core.Models;
 
 namespace Utlaan.Core;
 
-// Storage abstraction: Fake in tests, EF Core/Postgres later
+// Storage abstraction: Fake in tests, EF Core/Postgres in the web app
 public interface ILoanRepository
 {
     Task<Item?> GetItemAsync(int itemId);

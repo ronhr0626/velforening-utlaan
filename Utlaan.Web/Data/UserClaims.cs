@@ -7,4 +7,7 @@ public static class UserClaims
 
     // UTC timestamp for when the user accepted the privacy policy
     public const string PrivacyAcceptedAt = "PrivacyAcceptedAt";
+
+    // UTC timestamp for when an admin approved the user
+    public const string ApprovedAt = "ApprovedAt";
 }

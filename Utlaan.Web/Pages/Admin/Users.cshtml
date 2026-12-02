@@ -7,12 +7,17 @@
 <h1>Brukere</h1>
 <p><a asp-page="/Admin/Index">← Tilbake til admin</a></p>
 
-<table class="table">
+@if (Model.Message is not null)
+{
+    <div class="alert alert-info">@Model.Message</div>
+}
+
+<table class="table align-middle">
     <thead>
         <tr>
             <th>Navn</th>
             <th>E-post</th>
-            <th>Bekreftet</th>
+            <th>Status</th>
             <th>Rolle</th>
             <th></th>
         </tr>
@@ -20,6 +25,8 @@
     <tbody>
         @foreach (var user in Model.Users)
         {
+            var canTouch = user.Role != "SuperAdmin" || User.IsInRole("SuperAdmin");
+
             <tr>
                 <td>
                     @if (string.IsNullOrWhiteSpace(user.FullName))
@@ -32,13 +39,40 @@
                     }
                 </td>
                 <td>@user.Email</td>
-                <td>@(user.EmailConfirmed ? "Ja" : "Nei")</td>
-                <td>@user.Role</td>
                 <td>
-                    @* Only a SuperAdmin can edit a SuperAdmin account *@
-                    @if (user.Role != "SuperAdmin" || User.IsInRole("SuperAdmin"))
+                    @switch (user.Status)
+                    {
+                        case "Venter":
+                            <span class="badge bg-warning text-dark">Venter</span>
+                            break;
+                        case "Deaktivert":
+                            <span class="badge bg-secondary">Deaktivert</span>
+                            break;
+                        default:
+                            <span class="badge bg-success">Aktiv</span>
+                            break;
+                    }
+                </td>
+                <td>@user.Role</td>
+                <td class="text-nowrap">
+                    @if (canTouch)
                     {
                         <a class="btn btn-outline-primary btn-sm" asp-page="/Admin/EditUser" asp-route-id="@user.Id">Endre</a>
+
+                        <form method="post" class="d-inline">
+                            @if (user.Status == "Venter")
+                            {
+                                <button class="btn btn-success btn-sm" asp-page-handler="Approve" asp-route-id="@user.Id">Godkjenn</button>
+                            }
+                            else if (user.Status == "Aktiv")
+                            {
+                                <button class="btn btn-outline-danger btn-sm" asp-page-handler="Deactivate" asp-route-id="@user.Id">Deaktiver</button>
+                            }
+                            else
+                            {
+                                <button class="btn btn-outline-success btn-sm" asp-page-handler="Activate" asp-route-id="@user.Id">Aktiver</button>
+                            }
+                        </form>
                     }
                 </td>
             </tr>

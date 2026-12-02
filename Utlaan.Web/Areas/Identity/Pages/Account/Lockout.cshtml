@@ -1,0 +1,21 @@
+@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Ingen tilgang";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<div style="max-width: 560px">
+    <h1>Ingen tilgang ennå</h1>
+
+    <div class="alert alert-warning mt-3">
+        Kontoen din <strong>venter på godkjenning</strong> eller er <strong>deaktivert</strong>.
+    </div>
+
+    <p>
+        Har du nettopp registrert deg, må en administrator godkjenne kontoen før du kan logge inn.
+        Har du spørsmål, kontakt <a href="mailto:admin@velforening.no">admin@velforening.no</a>.
+    </p>
+
+    <a class="btn btn-primary" asp-area="" asp-page="/Index">Til forsiden</a>
+</div>

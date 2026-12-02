@@ -55,7 +55,7 @@ public class IndexModel(ApplicationDbContext db, LoanService loanService) : Page
         {
             var loan = await loanService.BorrowAsync(itemId, userId, borrowerName);
             Message = loan.DueDate is DateTime due
-                ? $"Lånt! Lever innen {due.ToOslo():dd.MM.yyyy}."
+                ? $"Lånt! Lever innen {due.ToOslo():dd.MM.yyyy} ({(due - loan.LoanDate).Days} dager)."
                 : "Lånt!";
         }
         catch (LoanException ex)

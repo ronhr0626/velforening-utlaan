@@ -8,7 +8,7 @@
 
 <h1>Registrer ny bruker</h1>
 
-<form method="post" asp-route-returnUrl="@Model.ReturnUrl" style="max-width: 400px">
+<form method="post" id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" style="max-width: 400px">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
@@ -35,9 +35,56 @@
         <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
     </div>
 
+    <div class="form-check mb-3">
+        @* Visual checkbox only; it is set by the buttons on the privacy page *@
+        <input type="checkbox" id="privacyCheck" class="form-check-input" disabled />
+        <label for="privacyCheck" class="form-check-label">
+            Jeg har lest
+            <a href="#" id="privacyLink">personvernerklæringen</a>
+            og godtar at navn, e-post og lån lagres for å kunne bruke utlånsordningen.
+        </label>
+
+        @* The value actually sent to the server, which validates it *@
+        <input type="hidden" asp-for="Input.AcceptPrivacy" />
+        <div id="privacyMessage" class="text-danger d-none">Du må godta personvernerklæringen.</div>
+        <span asp-validation-for="Input.AcceptPrivacy" class="text-danger"></span>
+    </div>
+
     <button type="submit" class="btn btn-primary w-100">Registrer</button>
 </form>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        const form = document.getElementById('registerForm');
+        const check = document.getElementById('privacyCheck');
+        const acceptField = document.getElementById('Input_AcceptPrivacy');
+        const message = document.getElementById('privacyMessage');
+
+        // Called from the privacy tab when the user answers
+        window.setPrivacyAccepted = function (accepted) {
+            check.checked = accepted;
+            acceptField.value = accepted ? 'true' : 'false';
+            message.classList.toggle('d-none', accepted);
+        };
+
+        // Keep the state if the page is shown again after a server validation error
+        const startAccepted = acceptField.value.toLowerCase() === 'true';
+        check.checked = startAccepted;
+        acceptField.value = startAccepted ? 'true' : 'false';
+
+        // Open the privacy page in a new tab that can talk back to this page
+        document.getElementById('privacyLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.open('/Privacy?fromRegister=1', '_blank');
+        });
+
+        // Stop the form if the policy is not accepted (the server checks too)
+        form.addEventListener('submit', (e) => {
+            if (acceptField.value !== 'true') {
+                e.preventDefault();
+                message.classList.remove('d-none');
+            }
+        });
+    </script>
 }

@@ -21,7 +21,7 @@ public class EfLoanRepository(ApplicationDbContext db) : ILoanRepository
         => db.Loans
             .Include(l => l.Item)
             .Where(l => l.UserId == userId && l.ReturnedAt == null)
-            .OrderBy(l => l.DueDate)
+            .OrderBy(l => l.LoanDate)
             .ToListAsync();
 
     public async Task AddLoanAsync(Loan loan)

@@ -39,9 +39,9 @@
                         <small>
                             til @item.BorrowerName
                             · lånt @item.LoanDate?.ToOslo().ToString("dd.MM.yyyy")
-                            @if (item.DueDate is DateTime due)
+                            @if (item.DueDate is DateTime due && item.LoanDate is DateTime loaned)
                             {
-                                <text>· frist @due.ToOslo().ToString("dd.MM.yyyy")</text>
+                                <text>· frist @due.ToOslo().ToString("dd.MM.yyyy") (@((due - loaned).Days) dager)</text>
                             }
                         </small>
                     }

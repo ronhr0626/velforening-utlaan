@@ -32,7 +32,7 @@ else
                 <tr>
                     <td>@loan.Item?.Name</td>
                     <td>@loan.LoanDate.ToOslo().ToString("dd.MM.yyyy")</td>
-                    <td>@(loan.DueDate is DateTime due ? due.ToOslo().ToString("dd.MM.yyyy") : "Ingen frist")</td>
+                    <td>@(loan.DueDate is DateTime due ? $"{due.ToOslo():dd.MM.yyyy} ({(due - loan.LoanDate).Days} dager)" : "Ingen frist")</td>
                     <td>
                         <form method="post" asp-page-handler="Return" asp-route-loanId="@loan.Id">
                             <button type="submit" class="btn btn-outline-secondary btn-sm">Lever</button>

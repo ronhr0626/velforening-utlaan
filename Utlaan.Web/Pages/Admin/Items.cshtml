@@ -28,6 +28,12 @@
         <span asp-validation-for="Input.Description" class="text-danger"></span>
     </div>
 
+    <div class="mb-3">
+        <label asp-for="Input.LoanPeriodDays" class="form-label"></label>
+        <input asp-for="Input.LoanPeriodDays" class="form-control" min="1" max="365" />
+        <span asp-validation-for="Input.LoanPeriodDays" class="text-danger"></span>
+    </div>
+
     <button type="submit" class="btn btn-primary">Legg til</button>
 </form>
 
@@ -38,6 +44,8 @@
             <th>Id</th>
             <th>Navn</th>
             <th>Beskrivelse</th>
+            <th>Låneperiode</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -47,6 +55,10 @@
                 <td>@item.Id</td>
                 <td>@item.Name</td>
                 <td>@item.Description</td>
+                <td>@(item.LoanPeriodDays is int days ? $"{days} dager" : "Ingen frist")</td>
+                <td>
+                    <a class="btn btn-outline-primary btn-sm" asp-page="/Admin/EditItem" asp-route-id="@item.Id">Endre</a>
+                </td>
             </tr>
         }
     </tbody>

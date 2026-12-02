@@ -114,9 +114,8 @@ Nye brukere registreres via **Registrer**. De må godkjennes under **Admin → B
 dotnet test
 ```
 
-14 enhetstester:
-- **Utlån (9):** låne med og uten frist, dobbeltlån avvises, ukjent gjenstand, levere, levere andres lån, admin leverer, allerede levert, egne aktive lån
-- **Datalagring (5):** gammelt lån anonymiseres, nytt lån ikke, aktive lån aldri, allerede anonymiserte hoppes over, navn og bruker fjernes
+15 enhetstester:
+- **Utlån (10):** låne med og uten frist, dobbeltlån avvises, ukjent gjenstand, samme bruker låner flere ting, levere, levere andres lån, admin leverer, allerede levert, egne aktive lån
 
 ## Kontinuerlig integrasjon (CI)
 

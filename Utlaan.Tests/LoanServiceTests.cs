@@ -53,6 +53,18 @@ public class LoanServiceTests
     }
 
     [Fact]
+    public async Task Borrow_SameUserTwoDifferentItems_BothSucceed()
+    {
+        // Act: the same user borrows two different items
+        await _service.BorrowAsync(1, "user-a", "Anna");
+        await _service.BorrowAsync(2, "user-a", "Anna");
+
+        // Assert: the user now has two active loans
+        var myLoans = await _service.GetMyActiveLoansAsync("user-a");
+        Assert.Equal(2, myLoans.Count);
+    }
+
+    [Fact]
     public async Task Return_OwnLoan_MakesItemAvailableAgain()
     {
         var loan = await _service.BorrowAsync(1, "user-a", "Anna");

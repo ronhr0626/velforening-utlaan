@@ -3,36 +3,47 @@
 ![CI](https://github.com/ronhr0626/velforening-utlaan/actions/workflows/ci.yml/badge.svg)
 
 Webapp der beboere kan låne utstyr fra velforeningen (gressklipper, kajakk, biljardbord m.m.).
-Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker.
+Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker. Hele brukergrensesnittet er på norsk.
 
 ## Funksjoner
 
-**Innlogging**
-- Registrering og innlogging med ASP.NET Identity
-- Simulert e-postbekreftelse – kontoen kan ikke brukes før den er bekreftet
-- Passord hashes (aldri lagret i klartekst)
+**Registrering og innlogging**
+- Registrering med fullt navn, e-post og passord
+- Personvernerklæringen må leses og godtas før registrering (tidspunktet lagres)
+- **Nye brukere må godkjennes av en administrator** før de får tilgang
+- Passord hashes med ASP.NET Identity (aldri lagret i klartekst)
 - Autentisering via cookie, utlogging
+- Innloggingen avslører ikke hvilke kontoer som finnes
 - Roller: **Bruker**, **Admin** og **SuperAdmin**
 - Validering av alle skjemaer, HTTPS med automatisk videresending fra http
 
 **Utlån**
-- Trykk for å låne – gjenstanden vises som utlånt med låners navn og frist
+- Trykk for å låne – gjenstanden vises som utlånt med låners navn, lånedato og eventuell frist
 - En gjenstand kan ikke lånes av to samtidig (sjekk i `LoanService` + unik indeks i databasen)
-- Utlånsdato og frist (14 dager) lagres
+- Låneperiode settes per gjenstand – ingen periode betyr ingen frist
 - Levere tilbake, og se egne aktive lån
+- Alle datoer vises i norsk tid (Europe/Oslo), uansett hvor serveren står
 
 **Adminside**
-- Endre brukere (e-post, bekreftelse)
-- Legge til nye gjenstander
-- Se alle lån og merke dem som levert
+- **Brukere:** godkjenne nye, deaktivere og aktivere, endre navn og e-post
+- **Gjenstander:** legge til nye og endre navn, beskrivelse og låneperiode
+- **Alle lån:** se alle lån (med status *Utlånt*, *For sent* eller *Levert*) og merke som levert
 - Bare **SuperAdmin** kan gi eller fjerne admin-rollen
+
+## Brukerstatus
+
+| Status | Betyr | Kan logge inn? |
+|---|---|---|
+| **Venter** | Har registrert seg, ikke godkjent ennå | Nei |
+| **Aktiv** | Godkjent av admin | Ja |
+| **Deaktivert** | Stengt ute av admin (lånehistorikk beholdes) | Nei |
 
 ## Teknologi
 
 | Del | Valg |
 |---|---|
 | Web | ASP.NET Core Razor Pages, .NET 10 |
-| Innlogging | ASP.NET Identity (cookie) |
+| Innlogging | ASP.NET Identity (cookie, roller, lockout for godkjenning) |
 | Database | PostgreSQL 17 i Docker, EF Core + Npgsql |
 | Tester | xUnit |
 | CI | GitHub Actions |
@@ -42,7 +53,7 @@ Laget i ASP.NET Core Razor Pages (.NET 10) med PostgreSQL i Docker.
 ```
 Utlaan.Core    Modeller (Item, Loan), ILoanRepository, LoanService (utlånsreglene)
 Utlaan.Tests   Enhetstester av LoanService med FakeLoanRepository
-Utlaan.Web     Razor Pages, Identity, EF Core (EfLoanRepository), adminside
+Utlaan.Web     Razor Pages, Identity (egne Register/Login-sider), EF Core, adminside
 docs           Excalidraw-diagrammer (.excalidraw + .png) og sikkerhetsdokument
 .github        GitHub Actions (CI: bygg og test ved hver push)
 ```
@@ -68,7 +79,7 @@ docker compose up -d
 dotnet run --project Utlaan.Web --launch-profile https
 ```
 
-Åpne https://localhost:7196. Tabeller og de 6 gjenstandene opprettes automatisk ved oppstart.
+Åpne https://localhost:7196. Tabeller, roller, SuperAdmin-kontoen og de 6 gjenstandene opprettes automatisk ved oppstart.
 
 pgAdmin: http://localhost:5050 (admin@example.com / admin)
 
@@ -78,7 +89,7 @@ pgAdmin: http://localhost:5050 (admin@example.com / admin)
 |---|---|---|
 | SuperAdmin | admin@velforening.no | Admin123! |
 
-Vanlige brukere registreres via **Register**. Trykk på bekreftelseslenken (simulert e-post) før innlogging.
+Nye brukere registreres via **Registrer**. De må godkjennes under **Admin → Brukere** før de kan logge inn.
 
 ## Tester
 
@@ -86,7 +97,8 @@ Vanlige brukere registreres via **Register**. Trykk på bekreftelseslenken (simu
 dotnet test
 ```
 
-8 enhetstester for utlånsreglene: låne, dobbeltlån avvises, ukjent gjenstand, levere, levere andres lån, admin leverer, allerede levert, egne aktive lån.
+9 enhetstester for utlånsreglene: låne med og uten frist, dobbeltlån avvises, ukjent gjenstand,
+levere, levere andres lån, admin leverer, allerede levert, egne aktive lån.
 
 ## Kontinuerlig integrasjon (CI)
 
@@ -94,7 +106,7 @@ Ved hver `git push` og pull request kjører GitHub Actions automatisk (`.github/
 
 1. Installerer .NET 10 (versjon fra `global.json`)
 2. `dotnet build` – sjekker at alle prosjektene kompilerer
-3. `dotnet test` – kjører de 8 enhetstestene
+3. `dotnet test` – kjører enhetstestene
 
 Status vises som merket øverst i README og under fanen **Actions** på GitHub.
 CI tester utlånsreglene og at koden bygger – ikke nettsidene eller databasen, som er testet manuelt.
@@ -103,7 +115,6 @@ CI tester utlånsreglene og at koden bygger – ikke nettsidene eller databasen,
 
 Dette oppsettet er for lokal utvikling. I produksjon må man i tillegg ha:
 - Ekte HTTPS-sertifikat (f.eks. Let's Encrypt via Traefik)
-- Ekte e-posttjeneste i stedet for simulert bekreftelse
 - Passord og connection string i miljøvariabler, ikke i `appsettings`
 - Sterkt passord på SuperAdmin
 
